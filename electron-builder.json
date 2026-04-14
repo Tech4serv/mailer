@@ -1,0 +1,53 @@
+{
+  "appId": "com.bulkmailer.app",
+  "productName": "Techy BulkMailer Pro",
+  "copyright": "Copyright © 2024 Techy BulkMailer Pro",
+  "description": "Professional Email Marketing Platform",
+  "directories": {
+    "output": "dist-electron",
+    "buildResources": "build"
+  },
+  "files": [
+    "dist/**/*",
+    "electron.js",
+    "preload.js",
+    "package.json",
+    "node_modules/**/*"
+  ],
+  "extraResources": [
+    {
+      "from": "assets/",
+      "to": "assets/",
+      "filter": ["**/*"]
+    }
+  ],
+  "mac": {
+    "icon": "assets/icon.icns",
+    "category": "public.app-category.productivity",
+    "target": "dmg"
+  },
+  "win": {
+    "icon": "assets/icon.ico",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64", "ia32"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ]
+  },
+  "linux": {
+    "icon": "assets/icon.png",
+    "target": "AppImage"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Techy BulkMailer Pro"
+  }
+}
